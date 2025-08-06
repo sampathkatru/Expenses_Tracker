@@ -1,0 +1,244 @@
+/*
+ * =============================================
+ * MODERNIZED EXPENSE TRACKER STYLESHEET
+ * =============================================
+ */
+
+/* 1. THEME & FONT DEFINITION
+ * ------------------------------------------- */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+:root {
+  --font-family: 'Poppins', sans-serif;
+  --primary-color: #5c67f2;
+  --primary-hover: #4a54e1;
+  --danger-color: #e53e3e;
+  --danger-hover: #c53030;
+  --warning-color: #f2c94c;
+  --warning-hover: #ebb624;
+  --secondary-color: #718096;
+  --secondary-hover: #4a5568;
+
+  --background-color: #f7fafc;
+  --container-bg: #ffffff;
+  --table-header-bg: #edf2f7;
+
+  --text-primary: #2d3748;
+  --text-secondary: #4a5568;
+  --placeholder-text: #a0aec0;
+  --border-color: #e2e8f0;
+
+  --border-radius: 8px;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --transition-speed: 0.2s ease-in-out;
+}
+
+
+/* 2. GLOBAL & LAYOUT STYLES
+ * ------------------------------------------- */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--background-color);
+  color: var(--text-primary);
+  line-height: 1.6;
+
+  /* MODIFICATION: Center the .App container on the page */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.App {
+  max-width: 800px;
+  width: 100%; /* Ensures it doesn't get too small on flex layouts */
+  background-color: var(--container-bg);
+  padding: 32px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  /* MODIFICATION: margin is no longer needed as body handles centering */
+}
+
+.App-header {
+  text-align: center;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.App-header h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+
+/* 3. FORM STYLES
+ * ------------------------------------------- */
+
+.expense-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 32px;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.form-group label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: 4px;
+  color: var(--text-secondary);
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  font-size: 1rem;
+  transition: box-shadow var(--transition-speed), border-color var(--transition-speed);
+}
+
+/* NEW RULE: Make specific placeholders slightly larger */
+.form-group input[name="description"]::placeholder,
+.form-group input[name="amount"]::placeholder {
+    font-size: 1.05rem; /* Slightly bigger for emphasis */
+    color: var(--placeholder-text);
+}
+
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(92, 103, 242, 0.2);
+}
+
+
+/* 4. BUTTON STYLES
+ * ------------------------------------------- */
+
+.btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-speed), transform var(--transition-speed);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary { background-color: var(--primary-color); color: white; }
+.btn-primary:hover { background-color: var(--primary-hover); }
+
+.btn-danger { background-color: var(--danger-color); color: white; }
+.btn-danger:hover { background-color: var(--danger-hover); }
+
+.btn-warning { background-color: var(--warning-color); color: var(--text-primary); }
+.btn-warning:hover { background-color: var(--warning-hover); }
+
+.btn-secondary { background-color: var(--secondary-color); color: white; }
+.btn-secondary:hover { background-color: var(--secondary-hover); }
+
+.form-buttons {
+  display: flex;
+  gap: 10px;
+  flex-basis: 100%;
+  justify-content: center;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.action-buttons .btn {
+  padding: 8px 12px;
+  font-size: 0.875rem;
+}
+
+
+/* 5. TABLE STYLES
+ * ------------------------------------------- */
+
+.expense-list {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.expense-list table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.expense-list th,
+.expense-list td {
+  padding: 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.expense-list th {
+  background-color: var(--table-header-bg);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.expense-list tbody tr:hover {
+  background-color: #f7fafc;
+}
+
+
+/* 6. RESPONSIVE DESIGN
+ * ------------------------------------------- */
+
+@media (max-width: 768px) {
+  body {
+    /* On mobile, align to top instead of center */
+    align-items: flex-start;
+  }
+  
+  .App {
+    padding: 24px;
+  }
+
+  .expense-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-buttons {
+    justify-content: flex-start;
+  }
+
+  .App-header h1 {
+    font-size: 1.75rem;
+  }
+}
